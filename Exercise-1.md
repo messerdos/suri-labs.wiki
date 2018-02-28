@@ -21,7 +21,7 @@ dnf install openvpn
 <p align="center"> 
 <img src="https://github.com/messerdos/suri-labs/blob/master/docs/images/iface.png" width="400" />
 </p>
-4. Generate  keys and certificates with [Easy-rsa](https://github.com/OpenVPN/easy-rsa). 
+4. Generate  keys and certificates with <a href="https://github.com/OpenVPN/easy-rsa">Easy-rsa</a>. 
 
 ```
 cd ./easy-rsa/easyrsa3/ && ./easyrsa init-pki &&
@@ -43,7 +43,7 @@ Upload ca.crt and server key and certificate to mikrotik and import them.
 Last line adds openvpn user and password with associated ip address. 
 
 6. Setup openvpn client on Fedora Server.
-Upload ca.crt and client key and certificate to the server and place them in /etc/openvpn/client folder.
+Upload ca.crt and client key and certificate to the server and place them in `/etc/openvpn/client` folder. 
 You also need this client config file.
 ```
 client
