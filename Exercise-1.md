@@ -1,5 +1,29 @@
-In this exercise you need to create a virtual private network (VPN) between to machines: Mikrotik ROS and Fedora Server. You should use [VirtualBox](https://www.virtualbox.org/) as long as you don't have Mikrotik RouterBoard and a dedicated machine for Fedora Server.
+In this exercise you need to create a virtual private network (VPN) between two machines: Mikrotik ROS and Fedora Server. You should use [VirtualBox](https://www.virtualbox.org/) as long as you don't have Mikrotik RouterBoard and a dedicated machine for Fedora Server.
 
-1. We need to install [Mikrotik ROS](https://download2.mikrotik.com/routeros/6.41.2/chr-6.41.2.ova). Download CHR image and simply import the appliance into VirtualBox.
-2. Installation of Fedora Server goes beoynd of this work, so you need to do it on your own. Read the [docs](https://docs.fedoraproject.org/f27/install-guide/)
-3. Set a new virtual network adapter for both machines like on this screenshot
+1. We need to install [Mikrotik ROS](https://download2.mikrotik.com/routeros/6.41.2/chr-6.41.2.ova). Download CHR image and simply import the appliance into VirtualBox. 
+Initial Mikrotik configuration:
+`
+/ip address add interface=ether2 address=172.25.0.254/24
+/ip firewall nat add action=masquerade chain=srcnat out-interface=ether1
+/ip dns 
+set allow-remote-requests=yes
+set servers=8.8.8.8
+/system ntp client set server-dns-names=time.google.com
+`
+Change ip address if you need. 
+2. Installation of Fedora Server goes beyond the scope of the work, so you need to do it on your own. Read the [docs](https://docs.fedoraproject.org/f27/install-guide/)
+3. Set a new virtual network adapter for both machines like shown below 
+<p align="center"> 
+<img src="https://github.com/messerdos/suri-labs/blob/master/docs/images/iface.png" width="400" />
+</p>
+4. Generate  keys and certificates with [Easy-rsa] (https://github.com/OpenVPN/easy-rsa)
+
+`cd ./easy-rsa/easyrsa3/ && ./easyrsa init-pki &&
+./easyrsa build-ca &&
+./easyrsa gen-req server nopass && ./easyrsa gen-req client nopass &&
+./easyrsa sign-req server server && ./easyrsa sign-req client client &&
+./easyrsa gen-dh
+` 
+ 
+You will be asked for a password, pick a strong one. Then enter it when requested.
+5. 
