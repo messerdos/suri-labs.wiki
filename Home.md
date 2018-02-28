@@ -1,4 +1,2 @@
 Welcome to the suri-labs wiki!
 
-[Execise 1] ()
-[Execise 2] ()
