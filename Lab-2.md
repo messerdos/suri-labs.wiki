@@ -16,9 +16,7 @@ EXTERNAL_NET: "!$HOME_NET"
 
 Также необходимо убедится, что файл с правила сканирования включен:
 
-``
- - emerging-scan.rules
-``
+``emerging-scan.rules``
 
 Активация и запуск ПО Suricata:
 
