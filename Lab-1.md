@@ -20,7 +20,7 @@ dnf install openvpn
 
 3. Также для данных машин необходимо настроить виртульные интерфейсы как на примере ниже 
 <p align="center"> 
-<img src="https://github.com/messerdos/suri-labs/blob/master/docs/images/iface.png" width="400" />
+<img src="https://github.com/messerdos/suri-labs/blob/master/docs/images/iface.png" width="600" />
 </p>
 4. Генерацию ключей для openvpn будем осуществлять посредством <a href="https://github.com/OpenVPN/easy-rsa">Easy-rsa</a>. 
 
