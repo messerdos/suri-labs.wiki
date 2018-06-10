@@ -3,6 +3,7 @@
 1. Необходимо установить [Mikrotik ROS](https://download2.mikrotik.com/routeros/6.41.2/chr-6.41.2.ova). Скачайте и импортируйте данный образ в VirtualBox. 
 Начальная конфигурация MikroTik:
 ```
+/ip address add interface=ether1 address=172.16.0.254/24 
 /ip address add interface=ether2 address=172.25.0.254/24 
 /ip firewall nat add action=masquerade chain=srcnat out-interface=ether1 
 /ip dns 
