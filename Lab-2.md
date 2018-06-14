@@ -2,6 +2,12 @@
 
 К этому моменту предполагается, что все машины установлены и настроены, включая веб-сервер и клиентскую машину на базе Windows, и вся система работает стабильно.
 
+Убедитесь, что снифер на MikroTik CHR настроен и запущен, как представлено на рисунке ниже.
+
+<p align="center"> 
+<img src="https://raw.githubusercontent.com/wiki/messerdos/suri-labs/images/sniffer.png" width="600" />
+</p>
+
 1. Производить установку ПО [Suricata](http://suricata.readthedocs.io/en/suricata-4.0.4/) мы будем через стандартный менеджер пакетов:
 
 ``
